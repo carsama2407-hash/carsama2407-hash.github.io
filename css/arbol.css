@@ -1,0 +1,675 @@
+/* ============================================================
+   ÁRBOL 2027 · Estilos (mobile-first)
+   ============================================================ */
+:root {
+  --gold: #ffd166;
+  --gold-soft: #ffe3a3;
+  --rose: #ff8fa3;
+  --rose-deep: #c9184a;
+  --cream: #fbe9ee;
+  --ink: #150619;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Enlace fijo para volver al inicio */
+.back-link {
+  position: fixed;
+  top: 12px;
+  left: 14px;
+  z-index: 60;
+  padding: 8px 14px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: #ffe3ea;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+  background: rgba(255, 255, 255, 0.22);
+  transform: translateY(-2px);
+}
+
+.back-link:focus-visible,
+.btn-back:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+/* ============================================================
+   PORTADA / HERO
+   ============================================================ */
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 66px 20px 36px;
+  background:
+    radial-gradient(90% 45% at 50% 100%, rgba(255, 150, 170, 0.45), transparent 70%),
+    radial-gradient(60% 35% at 50% 78%, rgba(255, 190, 140, 0.22), transparent 70%),
+    linear-gradient(180deg, #130a2a 0%, #24103c 30%, #48184a 58%, #7a2852 82%, #93325a 100%);
+}
+
+/* Cielo estrellado (las estrellas las crea js/arbol.js) */
+.stars {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: starTwinkle 3s ease-in-out infinite;
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.8); }
+  50% { opacity: 0.9; transform: scale(1.15); }
+}
+
+/* Pétalos que caen (los crea js/arbol.js) */
+.petals {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -8%;
+  left: var(--x, 50%);
+  width: var(--s, 12px);
+  height: calc(var(--s, 12px) * 0.72);
+  border-radius: 150% 0 150% 0;
+  background: linear-gradient(135deg, #ffd6e0, #ff6b8b);
+  opacity: 0;
+  animation: petalFall var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes petalFall {
+  0% { top: -8%; transform: translateX(0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.8; }
+  90% { opacity: 0.7; }
+  100% { top: 108%; transform: translateX(var(--drift, 40px)) rotate(var(--spin, 360deg)); opacity: 0; }
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 520px;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.hero-kicker {
+  margin: 0 0 2px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffc2d1;
+  animation: riseIn 0.8s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-year {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(4.6rem, 24vw, 7.5rem);
+  line-height: 0.95;
+  background: linear-gradient(180deg, #fff8dd 0%, #ffd166 45%, #ff9db4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 4px 24px rgba(255, 190, 120, 0.35));
+  animation: riseIn 0.9s 0.25s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* Árbol SVG */
+.tree {
+  width: min(88vw, 350px);
+  margin: -6px auto 0;
+  animation: riseIn 1s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.tree svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 22px rgba(255, 120, 150, 0.28));
+}
+
+.tree .canopy {
+  animation: sway 7s ease-in-out infinite alternate;
+  transform-box: view-box;
+  transform-origin: 200px 250px;
+}
+
+@keyframes sway {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.4deg); }
+}
+
+.tree .fruit {
+  animation: fruitPulse 3.6s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes fruitPulse {
+  0%, 100% { transform: scale(1); opacity: 0.95; }
+  50% { transform: scale(1.18); opacity: 1; }
+}
+
+.tree .sparkle {
+  animation: sparkleTwinkle 2.8s ease-in-out infinite;
+  animation-delay: var(--d, 0s);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.hero-text {
+  margin: 12px auto 0;
+  max-width: 350px;
+  font-size: 0.98rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--cream);
+  text-wrap: balance;
+  animation: riseIn 0.9s 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hero-text-lead {
+  display: block;
+  margin-bottom: 4px;
+  font-family: "Great Vibes", cursive;
+  font-size: 2.1rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--gold);
+}
+
+.hero-hint {
+  margin: 24px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  color: rgba(255, 240, 244, 0.75);
+  animation: riseIn 0.9s 0.95s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.hint-arrow {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 1rem;
+  animation: bounceDown 1.6s ease-in-out infinite;
+}
+
+@keyframes bounceDown {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   RAÍCES (fondo "bajo tierra", continúa el color del hero)
+   ============================================================ */
+.roots {
+  position: relative;
+  padding: 64px 18px 30px;
+  background:
+    radial-gradient(70% 26% at 18% 10%, rgba(255, 120, 150, 0.12), transparent 70%),
+    radial-gradient(60% 24% at 86% 52%, rgba(255, 209, 102, 0.08), transparent 70%),
+    linear-gradient(180deg, #93325a 0%, #5b1e4a 7%, #33113a 18%, #1f0a27 36%, #170720 62%, #120516 100%);
+}
+
+.roots-inner {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.roots-header {
+  text-align: center;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.roots-header.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.roots-kicker {
+  margin: 0 0 4px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #ffc2d1;
+}
+
+.roots-title {
+  margin: 0;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.5rem, 11vw, 3.3rem);
+  line-height: 1.1;
+  background: linear-gradient(180deg, #fff6d6 0%, #ffd166 55%, #ff9db4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 14px rgba(255, 180, 120, 0.25));
+}
+
+.roots-sub {
+  margin: 8px 0 0;
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 1.6px;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: rgba(255, 227, 234, 0.6);
+}
+
+.roots-sub span {
+  display: inline-block;
+  margin-top: 2px;
+  font-size: 0.9em;
+  letter-spacing: 1.3px;
+  color: rgba(255, 209, 102, 0.75);
+}
+
+/* ===== Línea de la raíz ===== */
+.timeline-wrap {
+  --progress: 0;
+  position: relative;
+}
+
+.timeline-line {
+  position: absolute;
+  left: 22px;
+  top: 4px;
+  bottom: 4px;
+  width: 3px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.timeline-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: calc(var(--progress, 0) * 100%);
+  border-radius: inherit;
+  background: linear-gradient(180deg, #ff8fa3 0%, #ffd166 70%, #fff3c4 100%);
+  box-shadow: 0 0 12px rgba(255, 209, 102, 0.5);
+}
+
+.timeline-fill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: #fff3c4;
+  box-shadow: 0 0 14px 5px rgba(255, 209, 102, 0.75);
+  opacity: clamp(0, calc(var(--progress, 0) * 25), 1);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 54px;
+}
+
+/* ===== Tarjeta de cada mes ===== */
+.month {
+  --tilt: -0.6deg;
+  position: relative;
+  margin-bottom: 30px;
+  padding: 12px 12px 16px;
+  border-radius: 22px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.035));
+  border: 1px solid rgba(255, 200, 210, 0.2);
+  box-shadow: 0 16px 34px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translateY(30px) rotate(var(--tilt));
+  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.month:nth-of-type(even) {
+  --tilt: 0.6deg;
+  margin-left: 10px;
+}
+
+.month.visible {
+  opacity: 1;
+  transform: translateY(0) rotate(var(--tilt));
+}
+
+/* Nodo (punto) sobre la línea de la raíz */
+.month-node {
+  position: absolute;
+  left: -38px;
+  top: 26px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #1c0a22;
+  border: 2px solid rgba(255, 143, 163, 0.55);
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.month-node::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 143, 163, 0.6);
+  transition: background 0.5s ease, box-shadow 0.5s ease, transform 0.5s ease;
+}
+
+/* Ramita que conecta el nodo con la tarjeta */
+.month-node::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  transform: translateY(-50%);
+  background: linear-gradient(90deg, rgba(255, 209, 102, 0.55), rgba(255, 209, 102, 0));
+}
+
+.month.visible .month-node {
+  border-color: var(--gold);
+  box-shadow: 0 0 14px rgba(255, 209, 102, 0.6);
+}
+
+.month.visible .month-node::after {
+  background: var(--gold);
+  box-shadow: 0 0 8px var(--gold);
+  transform: scale(1.1);
+}
+
+/* Etiqueta del mes sobre la foto */
+.month-badge {
+  position: absolute;
+  top: 22px;
+  left: 22px;
+  z-index: 2;
+  padding: 6px 12px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+.month-badge small {
+  font-size: 0.9em;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+/* Foto */
+.month-photo {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: #2a1030;
+}
+
+.month-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.08);
+  transition: transform 1.1s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.month.visible .month-photo img {
+  transform: scale(1);
+}
+
+/* Frase */
+.month-phrase {
+  margin: 14px 4px 0;
+  font-family: "Dancing Script", cursive;
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #fff0e8;
+  text-align: left;
+}
+
+/* ============================================================
+   CIERRE: "Te amé, te amo y te amaré siempre, mi princesa."
+   ============================================================ */
+.final {
+  position: relative;
+  margin-top: 14px;
+  padding: 30px 12px 8px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(24px) scale(0.98);
+  transition: opacity 1s ease, transform 1s cubic-bezier(0.2, 0.75, 0.25, 1);
+}
+
+.final.visible {
+  opacity: 1;
+  transform: none;
+}
+
+.final::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 340px;
+  height: 340px;
+  max-width: 110vw;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255, 170, 130, 0.22) 0%, rgba(255, 120, 150, 0.1) 40%, transparent 70%);
+  pointer-events: none;
+}
+
+.final > * {
+  position: relative;
+  z-index: 1;
+}
+
+.final-orb {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  color: #5b1030;
+  background: radial-gradient(circle at 35% 30%, #fff3c4, #ffd166 55%, #f08c3a);
+  box-shadow: 0 0 0 6px rgba(255, 209, 102, 0.12), 0 0 34px rgba(255, 190, 120, 0.55);
+  animation: orbPulse 3s ease-in-out infinite;
+}
+
+@keyframes orbPulse {
+  0%, 100% { box-shadow: 0 0 0 6px rgba(255, 209, 102, 0.12), 0 0 30px rgba(255, 190, 120, 0.45); }
+  50% { box-shadow: 0 0 0 10px rgba(255, 209, 102, 0.07), 0 0 48px rgba(255, 190, 120, 0.7); }
+}
+
+.final-kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2.2px;
+  text-transform: uppercase;
+  color: #ffc2d1;
+}
+
+.final-phrase {
+  margin: 12px 0 10px;
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(2.3rem, 11vw, 3.1rem);
+  line-height: 1.22;
+  background: linear-gradient(180deg, #fff6d6 0%, #ffd166 48%, #ff9db4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  filter: drop-shadow(0 2px 16px rgba(255, 180, 120, 0.28));
+}
+
+.final-name {
+  display: inline-block;
+  font-size: 1.15em;
+}
+
+.final-sign {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255, 227, 234, 0.65);
+}
+
+.final-sign span {
+  color: var(--gold);
+  margin: 0 2px;
+}
+
+/* ============================================================
+   PIE
+   ============================================================ */
+.footer {
+  text-align: center;
+  padding: 38px 12px 46px;
+}
+
+.btn-back {
+  display: inline-block;
+  padding: 13px 30px;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #ff4d6d, #c9184a);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(201, 24, 74, 0.35);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-back:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px rgba(201, 24, 74, 0.45);
+}
+
+.footer-note {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+  color: rgba(255, 227, 234, 0.5);
+}
+
+/* ============================================================
+   Móviles muy pequeños
+   ============================================================ */
+@media (max-width: 360px) {
+  .timeline { padding-left: 46px; }
+  .month-node { left: -36px; }
+  .month:nth-of-type(even) { margin-left: 6px; }
+  .month-phrase { font-size: 1.24rem; }
+  .hero-text { font-size: 0.92rem; }
+}
+
+/* ============================================================
+   Accesibilidad: menos movimiento
+   ============================================================ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .month,
+  .final,
+  .roots-header {
+    opacity: 1;
+    transform: none;
+  }
+}
