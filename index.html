@@ -3,29 +3,33 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Un detalle hecho con amor: fotos, carta, música y una rosa para mi persona favorita.">
     <title>Para Mi Persona Favorita</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Montserrat:wght@300&display=swap" rel="stylesheet">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💖</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&family=Great+Vibes&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <div class="hearts-container" id="hearts-container"></div>
+    <div class="hearts-container" id="hearts-container" aria-hidden="true"></div>
 
     <main class="content">
         <h1 class="romantic-title">¡Feliz San Valentín, Gordita!</h1>
 
-        <div class="carousel">
+        <div class="carousel" aria-label="Galería de fotos">
             <div class="carousel-inner">
-                <div class="card"><img src="./img/imagen1.jpeg" alt="Foto 1"></div>
-                <div class="card"><img src="./img/imagen2.jpeg" alt="Foto 2"></div>
-                <div class="card"><img src="./img/imagen3.jpeg" alt="Foto 3"></div>
-                <div class="card"><img src="./img/imagen4.jpeg" alt="Foto 4"></div>
-                <div class="card"><img src="./img/imagen5.jpeg" alt="Foto 5"></div>
-                <div class="card"><img src="./img/imagen6.jpeg" alt="Foto 6"></div>
+                <div class="card"><img src="./img/imagen1.jpeg" alt="Foto 1" decoding="async"></div>
+                <div class="card"><img src="./img/imagen2.jpeg" alt="Foto 2" decoding="async"></div>
+                <div class="card"><img src="./img/imagen3.jpeg" alt="Foto 3" decoding="async"></div>
+                <div class="card"><img src="./img/imagen4.jpeg" alt="Foto 4" decoding="async"></div>
+                <div class="card"><img src="./img/imagen5.jpeg" alt="Foto 5" decoding="async"></div>
+                <div class="card"><img src="./img/imagen6.jpeg" alt="Foto 6" decoding="async"></div>
             </div>
             <div class="carousel-controls">
-                <button id="prev">❮</button>
-                <button id="next">❯</button>
+                <button type="button" id="carousel-prev" aria-label="Foto anterior">❮</button>
+                <button type="button" id="carousel-next" aria-label="Foto siguiente">❯</button>
             </div>
         </div>
 
@@ -40,51 +44,53 @@
         </section>
 
         <div class="player-container">
-    <div class="music-card">
-        <div class="top-bar">
-            <span>&or;</span>
-            <span>Now Playing</span>
-            <span>•••</span>
-        </div>
+            <div class="music-card">
+                <div class="top-bar">
+                    <span aria-hidden="true">&or;</span>
+                    <span>Now Playing</span>
+                    <span aria-hidden="true">•••</span>
+                </div>
 
-        <div class="img-area">
-            <img src="./img/imagen1.jpeg" alt="Portada de la canción" id="track-art">
-        </div>
+                <div class="img-area">
+                    <img src="./img/imagen1.jpeg" alt="Portada de la canción" id="track-art">
+                </div>
 
-        <div class="song-details">
-            <p class="name" id="track-name">Simplemente Gracias </p>
-            <p class="artist" id="track-artist">Calibre 50</p>
-        </div>
+                <div class="song-details">
+                    <p class="name" id="track-name">Simplemente Gracias </p>
+                    <p class="artist" id="track-artist">Calibre 50</p>
+                </div>
 
-        <div class="progress-area">
-            <div class="progress-bar">
-                <audio id="main-audio" src="./img/cancion1.mp3"></audio>
-                <div id="progress-current"></div>
+                <div class="progress-area">
+                    <div class="progress-bar" role="slider" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <audio id="main-audio" src="./audio/cancion1.mp3" preload="metadata" loop></audio>
+                        <div id="progress-current"></div>
+                    </div>
+                    <div class="timer">
+                        <span id="current-time">0:00</span>
+                        <span id="duration">0:00</span>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button type="button" id="player-loop" class="btn-secondary active" aria-label="Repetir canción" aria-pressed="true" title="Repetir">🔁</button>
+                    <button type="button" id="player-prev" class="btn-skip" aria-label="Reiniciar canción" title="Reiniciar">⏮</button>
+                    <button type="button" id="play-pause" class="play-pause" aria-label="Reproducir" aria-pressed="false">
+                        <span id="play-icon">▶</span>
+                    </button>
+                    <button type="button" id="player-next" class="btn-skip" aria-label="Reiniciar canción" title="Reiniciar">⏭</button>
+                    <span class="btn-secondary decorative" aria-hidden="true">≡</span>
+                </div>
             </div>
-            <div class="timer">
-                <span id="current-time">0:00</span>
-                <span id="duration">0:00</span>
-            </div>
         </div>
 
-        <div class="controls">
-            <i class="btn-secondary">🔁</i>
-            <i id="prev" class="btn-skip">⏮</i>
-            <div class="play-pause" onclick="togglePlay()">
-                <span id="play-icon">▶</span>
-            </div>
-            <i id="next" class="btn-skip">⏭</i>
-            <i class="btn-secondary">≡</i>
-        </div>
-    </div>
-</div>
         <div class="button-section">
-    <a href="rosa.html" class="btn-rose">Ver Rosa 🌹</a>
-    <a href="carta.html" class="btn-rose">Felices 6 meses gordita</a>
-</div>
+            <a href="arbol.html" class="btn-rose">Nuestro árbol 2027 🌳</a>
+            <a href="rosa.html" class="btn-rose">Ver Rosa 🌹</a>
+            <a href="carta.html" class="btn-rose">Felices 6 meses gordita</a>
+        </div>
     </main>
 
-    <script src="script.js"></script>
+    <script src="js/script.js"></script>
 </body>
 
 </html>
